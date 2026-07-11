@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysql-config
+  namespace: ttf
+type: Opaque
+data:
+  mysql-root-password: dHRmLW15c3Fs
+  mysql-user: dHRmLW15c3Fs
+  mysql-password: dHRmLW15c3FsLXBhc3N3b3Jk
+  mysql-database: dHRm

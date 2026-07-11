@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: backend-config
+  namespace: ttf
+type: Opaque
+data:
+  db-url: bXlzcWwrcHlteXNxbDovL3R0Zi1teXNxbDp0dGYtbXlzcWwtcGFzc3dvcmRAbXlzcWwtZGItc2VydmljZTozMzA2L3R0Zg==
+  jwt-secret: and0LXNlY3JldA==

@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ttf-backend
+  namespace: ttf
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ttf-backend
+  template:
+    metadata:
+      name: ttf-backend
+      namespace: ttf
+      labels:
+        app: ttf-backend
+    spec:
+      containers:
+      - name: ttf-backend
+        image: ghcr.io/vinaykumar1ath/task-tracker-fastapi-backend:latest
+        ports:
+          - containerPort: 3000
+        env:
+          - name: PORT
+            value: "3000"
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: backend-config
+                key: jwt-secret
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                name: backend-config
+                key: db-url
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ttf-backend-service
+  namespace: ttf
+spec:
+  selector:
+    app: ttf-backend
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000

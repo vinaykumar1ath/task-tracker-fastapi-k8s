@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-pv
+  namespace: ttf
+spec:
+  capacity:
+    storage: 16Mi
+  persistentVolumeReclaimPolicy: Retain
+  accessModes:
+    - ReadWriteOnce
+    - ReadOnlyMany
+  storageClassName: nfs
+  nfs:
+    server: "{{ efs_dns }}"
+    path: "/{{ efs_path }}"
